@@ -63,3 +63,8 @@ src/cli/         serve, worker, job run, status, tail, gmail-auth, sync-csv
 
 See [[Home]], [[Development-Plan]].
 
+
+
+## Dedupe migrations
+
+Copy migration 0011 (email normalization), not 0005. 0011 merges: children re-point to the winner before any delete, terminal status (opted_out, disqualified) propagates onto the survivor, multiple sequence states collapse to the furthest-along, and losers go to a backup table. 0005 deletes with cascades — it shipped before the pattern existed and only ever ran on empty or junk data. In 0011, DROP INDEX and CREATE UNIQUE INDEX IF NOT EXISTS must stay adjacent: the IF NOT EXISTS is only safe because the DROP guarantees absence.
