@@ -26,9 +26,9 @@ Full detail (per-commit breakdown, dependency matrix, traps): `.cache/commit-pla
 | M3 Workflows | v0.3.0 | FG-10 sync (CSV), FG-11 discovery, FG-12 research, FG-13 accounts, FG-14 generation, FG-15 analysis | full business logic, dry-run capable |
 | M4 Runtime | v0.4.0 | FG-16 runtime-core, FG-17 jobs-sync, FG-18 jobs-outreach, FG-19 jobs-inbound, FG-20 reporting | system runs itself locally |
 | M5 Release | v1.0.0 | FG-21 integration-tests, FG-23 docs+assets+agent-skills, FG-24 release | shippable MVP |
-| M6+ Integrations | v1.1.0+ | FG-25 slack (notifier impl), FG-26 sendgrid, FG-27 hubspot (connector + CRM sync pull/push), FG-28 heyreach (LinkedIn: messages, events, webhook, multichannel job); backlog: jentic-one broker + OpenClaw, personaliz.ai video, Mem0 on pgvector + local embeddings | deferred until keys arrive; traits in place, each plug in with no core rework |
-
-~78 commits to v1.0.0.
+| M6 Integrations | v1.1.0 | FG-25 slack (notifier impl), FG-26 sendgrid, FG-27 hubspot (connector + CRM sync pull/push), FG-28 heyreach (LinkedIn: messages, events, webhook, multichannel job) | deferred until keys arrive; traits in place, each plug in with no core rework |
+| M7 Credential broker | v1.2.0 | jentic-one broker transport for connectors + OpenClaw pairing | secrets brokered, harness-agnostic operation |
+| M8 Memory upgrade | v1.3.0 | Mem0 on shared Postgres pgvector; local embedding model on DGX | one datastore, fully local embeddings |
 
 ## Key ordering constraints (why groups can't shuffle)
 - health/metrics need gmail connector → live in FG-08 tail
