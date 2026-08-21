@@ -15,8 +15,8 @@ Plan simple: build MVP first with keys we have. Add rest after v1.0.0.
 ## Milestones (sprints)
 | Milestone | Tag | Feature groups | Outcome |
 |---|---|---|---|
-| M1 Foundation | v0.1.0 | FG-01 bootstrap, FG-02 domain, FG-03 config, FG-04 db, FG-05 llm, FG-06 memory (+ seed data) | binary boots, migrations run, LLM + Mem0 reachable — **done, merging** |
-| M2 Clients + email | v0.2.0 | FG-07 api-clients (Apollo/Tavily), FG-08 connectors (trait, notifier, gmail, health/metrics) | data clients + email channel tested |
+| M1 Foundation | v0.1.0 | FG-01 bootstrap, FG-02 domain, FG-03 config, FG-04 db, FG-05 llm, FG-06 memory (+ seed data) | **done — v0.1.0 tagged** |
+| M2 Clients + email | v0.2.0 | FG-07 api-clients (Apollo/Tavily), FG-08 connectors (trait, notifier, gmail, health/metrics) | **done — v0.2.0 tagged**; gmail send/poll + DGX LLM + memory recall live-verified |
 | M3 Workflows | v0.3.0 | FG-10 sync (CSV), FG-11 discovery, FG-12 research, FG-13 accounts, FG-14 generation, FG-15 analysis | full business logic, dry-run capable |
 | M4 Runtime | v0.4.0 | FG-16 runtime-core, FG-17 jobs-sync, FG-18 jobs-outreach, FG-19 jobs-inbound, FG-20 reporting | system runs itself locally |
 | M5 Release | v1.0.0 | FG-21 integration-tests, FG-23 docs+assets+agent-skills, FG-24 release | shippable MVP |
