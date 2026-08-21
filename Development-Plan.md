@@ -32,7 +32,6 @@ Agile, milestone-based. Full detail (per-commit breakdown, dependency matrix, tr
 
 ## Backlog (post-v1)
 - jentic-one credential broker transport + OpenClaw pairing
-- personaliz.ai video-outreach connector (enterprise API)
 - Mem0 on shared Postgres pgvector; local embedding model on DGX
 
 See [[Home]], [[Architecture]].
