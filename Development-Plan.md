@@ -30,13 +30,4 @@ Full detail (per-commit breakdown, dependency matrix, traps): `.cache/commit-pla
 | M7 Credential broker | v1.2.0 | jentic-one broker transport for connectors + OpenClaw pairing | secrets brokered, harness-agnostic operation |
 | M8 Memory upgrade | v1.3.0 | Mem0 on shared Postgres pgvector; local embedding model on DGX | one datastore, fully local embeddings |
 
-## Key ordering constraints (why groups can't shuffle)
-- health/metrics need gmail connector → live in FG-08 tail
-- job error-notify use Notifier trait, log impl in MVP → Slack drop-in later, no runtime change
-- webhook router ships FG-16 with handler registry; inbound handlers register FG-19
-- tasks::execute needs generation → FG-15 after FG-14
-- signal_detection has widest fan-out → last job commit
-- reply monitoring = Gmail API polling primitives land with gmail connector
-- connector + notifier traits stay channel-open — M6 channels return, no email-only assumptions
-
 See [[Home]], [[Architecture]].
