@@ -7,7 +7,7 @@ Single Rust binary, three run modes: `serve` (HTTP), `worker` (jobs), `cli` (ope
 | Layer | Tech | Why |
 |---|---|---|
 | HTTP: webhooks, health, control API | axum | harness (Claude Code / OpenClaw) drives system through control API |
-| Jobs: queues, cron, retries, concurrency | apalis on Postgres | replaces Trigger.dev; no extra infra beyond Postgres |
+| Jobs: queues, cron, retries, concurrency | apalis on Postgres | replaces Trigger.dev; no extra infra beyond Postgres. Queue lives in `apalis`/`apalis_meta` schemas (search_path pinned) so its migrations never touch `public._sqlx_migrations`. Side effect: apalis installs pgcrypto with its functions in `apalis_meta` — pgcrypto is database-global, so an app migration adding `CREATE EXTENSION IF NOT EXISTS pgcrypto` is a no-op and its functions are not on `public`'s path |
 | Operational store + audit | Postgres (sqlx, migrations in repo) | contacts, companies, outreach_log, web_research, audit_history, capacity |
 | Semantic memory | Mem0 self-hosted (Apache-2.0, REST) | replaces Personize: extraction (add), recall (search), digest. Its LLM = local gpt-oss |
 | LLM | OpenAI-compatible client → gpt-oss-120B on DGX | provider swappable via env |
