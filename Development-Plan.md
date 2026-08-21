@@ -3,12 +3,6 @@
 
 Plan simple: build MVP first with keys we have. Add rest after v1.0.0.
 
-Keys we have: Apollo, Tavily, local LLM, Mem0, Postgres. Gmail need no vendor key — own Google account, OAuth.
-Keys we lack: HubSpot, SendGrid, HeyReach, Slack. Those wait. No key, no build.
-
-MVP still full hunt loop: CSV contacts in → Apollo/Tavily enrich → research + signals → Mem0 remember → LLM write email → Gmail send → poll replies → classify → report. One channel (email), whole brain.
-
-Full detail (per-commit breakdown, dependency matrix, traps): `.cache/commit-plan.md` (v6).
 
 ## Process
 - Branches: `main` ← `staging` ← `feature/<group>`. One PR per feature group into staging. Milestone PR staging → main, tagged.
